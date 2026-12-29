@@ -89,7 +89,7 @@ function rdwDetailsCard(c){
  const weights=['massa_ledig_voertuig','massa_rijklaar','toegestane_maximum_massa_voertuig','maximum_trekken_massa_ongeremd','maximum_trekken_massa_geremd','vermogen_massarijklaar','lengte','breedte','wielbasis','aantal_assen'];
  const extraBody=['aantal_deuren','aantal_wielen'];
  const basicContent=grid(main,basics,['kenteken','merk','handelsbenaming']);
- const motorContent=grid(main,motor,['kenteken'])+grid(fuel,['brandstof_omschrijving','brandstof_volgnummer','nettomaximumvermogen','brandstofverbruik_gecombineerd','co2_uitstoot_gecombineerd'],['kenteken']);
+ const motorContent=grid(main,motor.filter(k=>k!=='nettomaximumvermogen'),['kenteken'])+grid(fuel,['brandstof_omschrijving','brandstof_volgnummer','brandstofverbruik_gecombineerd','co2_uitstoot_gecombineerd'],['kenteken'])+(c.power?`<div class="rdw-item"><span>Vermogen</span><b>${esc(c.power)}</b></div>`:'');
  const weightContent=grid(main,weights,['kenteken']);
  const bodyContent=gridMany(body,['type_carrosserie_europese_omschrijving'],['kenteken','carrosserie_volgnummer'])+gridMany(axle,['aantal_assen','plaatscode_as','aangedreven_as','spoorbreedte','wettelijk_toegestane_maximum_aslast','technisch_toegestane_maximum_aslast'],['kenteken','as_nummer']);
  const driveLabelRows=driveRows.flatMap(r=>Object.entries(r||{}).filter(([k,v])=>['motorcode','typegoedkeuringsnummermotor','codewerkingmotor','aantalcilinders','codecilinderopstelling','cilinderinhoud','codebrandstoftypemotor','hybridemotorindicator','elektromotorindicator','externoplaadbaarindicator'].includes(k)&&v!==null&&String(v).trim()!==''));
